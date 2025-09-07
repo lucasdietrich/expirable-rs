@@ -2,6 +2,18 @@
 name = "expirable"
 version = "0.1.0"
 edition = "2024"
+description = "Lightweight trait & helpers to unify expiration / TTL (time-to-live) handling for values, collections, and iterators."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/yourusername/expirable"
+homepage = "https://github.com/yourusername/expirable"
+documentation = "https://docs.rs/expirable"
+keywords = ["ttl", "expiration", "cache", "time", "lifecycle"]
+categories = ["date-and-time", "caching", "data-structures"]
+authors = ["Lucas Dietrich <lucas.dietrich.git@proton.me>"]
+
+# Publish only relevant files (adjust if you add benches / benches/** etc.)
+# include = ["src/**", "Cargo.toml", "README.md", "LICENSE", "examples/**"]
 
 [features]
 default = ["chrono"]
@@ -12,3 +24,10 @@ chrono = { version = "0.4.41", optional = true }
 
 [dev-dependencies]
 chrono = "0.4.41"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[badges]
+github = { repository = "lucasdietrich/expirable" }

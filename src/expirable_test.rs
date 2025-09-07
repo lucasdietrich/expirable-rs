@@ -1,8 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2025 Lucas Dietrich <lucas.dietrich.git@proton.me>
 use chrono::{Duration, NaiveDateTime};
 
-use crate::{expirable::Zero, ttl};
+use crate::{Zero, ttl};
 
-use super::expirable::ExpirableTrait;
+use super::Expirable;
 
 #[derive(Debug, Default)]
 struct DurExpirable {
@@ -13,7 +15,7 @@ impl Zero for u64 {
     const ZERO: u64 = 0;
 }
 
-impl ExpirableTrait<u64> for DurExpirable {
+impl Expirable<u64> for DurExpirable {
     type Instant = u64;
 
     fn ttl(&self, _now: &u64) -> Option<u64> {
@@ -26,7 +28,7 @@ struct InstExpirable {
     expiration_instant: Option<u64>,
 }
 
-impl ExpirableTrait<u64> for InstExpirable {
+impl Expirable<u64> for InstExpirable {
     type Instant = u64;
 
     fn ttl(&self, now: &u64) -> Option<u64> {
@@ -140,12 +142,13 @@ fn test_result_ttl() {
 }
 
 #[cfg(feature = "chrono")]
+/// Test helper struct using `chrono::NaiveDateTime` for expiration.
 pub struct ChronoExpirable {
     expiration_instant: Option<NaiveDateTime>,
 }
 
 #[cfg(feature = "chrono")]
-impl ExpirableTrait<Duration> for ChronoExpirable {
+impl Expirable<Duration> for ChronoExpirable {
     type Instant = NaiveDateTime;
 
     fn ttl(&self, now: &NaiveDateTime) -> Option<Duration> {
